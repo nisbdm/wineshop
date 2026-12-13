@@ -182,6 +182,14 @@ button:hover{opacity:0.92}
 
  <span class="badge" id="activeScopeBadge">November 2026</span>
 </div>
+ <div class="actions">
+<button type="button" onclick="calculate()">Calculate</button>
+<button type="button" class="blue" onclick="window.print()">Print / Save PDF</button>
+
+<button type="button" class="secondary" onclick="resetCurrentPeriod()">Reset Month</button>
+</div>
+
+</div>
 
 <div class="cards">
  <div class="card">
@@ -257,15 +265,6 @@ button:hover{opacity:0.92}
 <tr><td>Bank Charges</td><td><input id="charges" type="number" step="any" value="0"></td></tr>
 <tr><td>Bank Balance</td><td id="balance"></td></tr>
 </table>
-</div>
-
-<div class="actions">
-<button type="button" onclick="calculate()">Calculate</button>
-<button type="button" class="blue" onclick="window.print()">Print / Save PDF</button>
-
-<button type="button" class="secondary" onclick="resetCurrentPeriod()">Reset Month</button>
-</div>
-
 </div>
 
 <script>
