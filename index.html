@@ -1,45 +1,278 @@
-<div style="max-width:1200px;margin:auto;font-family:'Anek Kannada Kannada',Arial,sans-serif;padding:15px;">
 
-<h1 style="text-align:Centre;
-background:Blue;
-color:Red;
-padding:15px 5px 15px;
-border-radius:15px;
-box-shadow:0 4px 10px rgba(0,0,0,0.3);"> Bar Monthly Balance Calculation
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Social Club - Accounts</title>
 
-</h1>
 <style>
-#mdmTable{
-width:100%;
-border-collapse:collapse;
-background:white;
-text-align:center;
-font-size:18px;
-box-shadow:0 4px 15px rgba(0,0,0,0.2);
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#1e293b;
 }
-<div style="
-background:light;
-padding:15px 5px 15px;
-border-radius:12px;
-margin:15px 5px 15px;
-text-align:left;
-box-shadow:0 2px 8px rgba(0,0,0,0.2);">
+header{
+ background:#12365a;
+ color:white;
+ padding:22px;
+ text-align:center;
+}
+header h2{margin:0 0 8px}
+.container{
+ max-width:1150px;
+ margin:auto;
+ padding:20px;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:15px;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ box-shadow:0 2px 8px #0001;
+}
+.card small{color:#64748b}
+.card h2{color:#087443;margin-bottom:0}
+.section{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ margin-top:20px;
+ box-shadow:0 2px 8px #0001;
+}
+h3{color:#12365a}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin-top:12px;
+}
+th,td{
+ padding:12px;
+ border:1px solid #ddd;
+ text-align:left;
+}
+th{background:#12365a;color:white}
+input{
+ width:100%;
+ padding:10px;
+ border:1px solid #cbd5e1;
+ border-radius:6px;
+}
+button{
+ padding:11px 18px;
+ border:0;
+ border-radius:7px;
+ background:#087443;
+ color:white;
+ cursor:pointer;
+ margin:5px;
+}
+.blue{background:#2563eb}
+.dark{background:#12365a}
+.actions{margin-top:20px}
+.note{color:#b45309;font-weight:bold}
+@media(max-width:600px){
+ .container{padding:10px}
+ .section{padding:12px;overflow-x:auto}
+ th,td{padding:8px;font-size:13px}
+}
+@media print{
+ button{display:none}
+ body{background:white}
+ .card,.section{box-shadow:none}
+}
+</style>
+</head>
 
-<label style="font-size:14px;font-weight:normal;">Opening StocK Amount :</label>
-<input type="number" id="junior" placeholder="enter amount"
-style="width:150px;padding:8px;border-radius:6px;border:2px solid #999;">
+<body>
 
-<label style="font-size:14px;font-weight:normal;margin-left:20px;">Purchase Amount :</label>
-<input type="number" id="senior" placeholder="enter amount"
-style="width:150px;padding:8px;border-radius:6px;border:2px solid #999;">
+<header>
+<h2>ಸಾಯಿ ಸೋಷಿಯಲ್ ಕ್ಲಬ್</h2>
+<p>ಹಾಲಿಗೇರಿ, ತಾ: ಬಾದಾಮಿ, ಜಿ: ಬಾಗಲಕೋಟೆ</p>
+<h3 style="color:white">Transaction Report - November 2026</h3>
+</header>
 
- <label style="font-size:14px;font-weight:normal;margin-left:20px;">Total Sale :</label>
-<input type="number" id="senior" placeholder="enter amount"
-style="width:150px;padding:8px;border-radius:6px;border:2px solid #999;"> 
+<div class="container">
 
-   <label style="font-size:14px;font-weight:normal;margin-left:20px;">Remainining Stock :</label>
-<input type="number" id="senior" placeholder="enter amount"
-style="width:150px;padding:8px;border-radius:6px;border:2px solid #999;"> 
+<div class="cards">
+ <div class="card">
+  <small>ಆರಂಭಿಕ ಶಿಲ್ಕು</small>
+  <h2 id="openingView"></h2>
+ </div>
+ <div class="card">
+  <small>ಒಟ್ಟು ಮಾರಾಟ</small>
+  <h2 id="salesView"></h2>
+ </div>
+ <div class="card">
+  <small>ಉಳಿತಾಯ</small>
+  <h2 id="savingView"></h2>
+ </div>
+ <div class="card">
+  <small>ಲಾಭಾಂಶ</small>
+  <h2 id="profitView"></h2>
+ </div>
+</div>
 
-    <label style="font-size:14px;font-weight:normal;margin-left:20px;">Total Montly Profit:</label>
- 
+<div class="section">
+<h3>1. Transaction Details</h3>
+<table>
+<tr><th>ವಿವರ</th><th>ಮೊತ್ತ ₹</th></tr>
+<tr><td>ಆರಂಭಿಕ ಶಿಲ್ಕು</td><td><input id="opening" value="824382"></td></tr>
+<tr><td>ಖರೀದಿ</td><td><input id="purchase" value="1605000"></td></tr>
+<tr><td>ಮಾರಾಟ</td><td><input id="sales" value="2421455"></td></tr>
+<tr><td>ಸ್ಟಾಕ್</td><td><input id="stock" value="631685"></td></tr>
+<tr><td>ಒಟ್ಟು ಬಂಡವಾಳ</td><td id="capital"></td></tr>
+<tr><td>ಮಾರಾಟ + ಸ್ಟಾಕ್</td><td id="totalStock"></td></tr>
+<tr><td>ಉಳಿತಾಯ</td><td id="saving"></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>2. Expenses & Profit</h3>
+<table>
+<tr><th>ವಿವರ</th><th>ಮೊತ್ತ ₹</th></tr>
+<tr><td>ಇತರೆ ಖರ್ಚು</td><td><input id="expense" value="241454"></td></tr>
+<tr><td>ಬಾಡಿಗೆ</td><td><input id="rent" value="170000"></td></tr>
+<tr><td>ಪಗಾರ</td><td><input id="salary" value="30000"></td></tr>
+<tr><td>ನಿವ್ವಳ ಲಾಭಾಂಶ</td><td id="profit"></td></tr>
+<tr><td>ಸದಸ್ಯರ ಸಂಖ್ಯೆ</td><td><input id="members" value="4"></td></tr>
+<tr><td>ಪ್ರತಿಯೊಬ್ಬರ ಲಾಭಾಂಶ</td><td id="share"></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>3. Cash Collection</h3>
+<table>
+<tr><th>ವಿವರ</th><th>ಮೊತ್ತ ₹</th></tr>
+<tr><td>Cash</td><td><input id="cash" value="1479000"></td></tr>
+<tr><td>PhonePe</td><td><input id="phonepe" value="600646"></td></tr>
+<tr><td>ಖರ್ಚು</td><td><input id="cashExpense" value="241454"></td></tr>
+<tr><td>ಬಾಕಿ</td><td><input id="due" value="115000"></td></tr>
+<tr><td>ಕೈ ಶಿಲ್ಕು</td><td><input id="hand" value="30355"></td></tr>
+<tr><td>ಒಟ್ಟು</td><td id="cashTotal"></td></tr>
+<tr><td>ಮಾರಾಟದೊಂದಿಗೆ ವ್ಯತ್ಯಾಸ</td><td id="difference"></td></tr>
+</table>
+<p class="note" id="warning"></p>
+</div>
+
+<div class="section">
+<h3>4. Bank Balance - 30-11-2026</h3>
+<table>
+<tr><th>ವಿವರ</th><th>ಮೊತ್ತ ₹</th></tr>
+<tr><td>ಮಾಲಕರು ಕೊಟ್ಟಿದ್ದು</td><td><input id="owner" value="1285100"></td></tr>
+<tr><td>PhonePe</td><td><input id="bankPhone" value="600646"></td></tr>
+<tr><td>Ravi Sir</td><td><input id="ravi" value="320000"></td></tr>
+<tr><td>Opening Balance</td><td><input id="bankOpening" value="75059"></td></tr>
+<tr><td>Total Deposit</td><td id="deposit"></td></tr>
+<tr><td>Purchase</td><td><input id="bankPurchase" value="1605000"></td></tr>
+<tr><td>Bank Charges</td><td><input id="charges" value="206"></td></tr>
+<tr><td>Bank Balance</td><td id="balance"></td></tr>
+</table>
+</div>
+
+<div class="actions">
+<button onclick="calculate()">Calculate</button>
+<button class="blue" onclick="window.print()">Print / Save PDF</button>
+<button class="dark" onclick="exportCSV()">Export Excel CSV</button>
+</div>
+
+</div>
+
+<script>
+const ids=[
+"opening","purchase","sales","stock","expense",
+"rent","salary","members","cash","phonepe",
+"cashExpense","due","hand","owner","bankPhone",
+"ravi","bankOpening","bankPurchase","charges"
+];
+
+function val(id){
+ return Number(document.getElementById(id).value)||0;
+}
+function money(n){
+ return "₹"+n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function show(id,n){
+ document.getElementById(id).textContent=money(n);
+}
+
+function calculate(){
+
+ let capital=val("opening")+val("purchase");
+ let total=val("sales")+val("stock");
+ let saving=total-capital;
+
+ let profit=saving-val("expense")-val("rent")-val("salary");
+ let share=val("members")>0?profit/val("members"):0;
+
+ let cashTotal=val("cash")+val("phonepe")+
+ val("cashExpense")+val("due")+val("hand");
+
+ let difference=cashTotal-val("sales");
+
+ let deposit=val("owner")+val("bankPhone")+
+ val("ravi")+val("bankOpening");
+
+ let balance=deposit-val("bankPurchase")-val("charges");
+
+ show("capital",capital);
+ show("totalStock",total);
+ show("saving",saving);
+ show("profit",profit);
+ show("share",share);
+ show("cashTotal",cashTotal);
+ show("difference",difference);
+ show("deposit",deposit);
+ show("balance",balance);
+
+ show("openingView",val("opening"));
+ show("salesView",val("sales"));
+ show("savingView",saving);
+ show("profitView",profit);
+
+ document.getElementById("warning").textContent=
+ difference===0?"ಲೆಕ್ಕ ಸರಿಹೊಂದಿದೆ":"ಎಚ್ಚರಿಕೆ: ಮಾರಾಟದ ಲೆಕ್ಕದಲ್ಲಿ "+money(difference)+" ವ್ಯತ್ಯಾಸವಿದೆ.";
+}
+
+function exportCSV(){
+ calculate();
+
+ let rows=[
+ ["Sai Social Club","November 2026"],
+ ["ವಿವರ","ಮೊತ್ತ"],
+ ["Opening Balance",val("opening")],
+ ["Purchase",val("purchase")],
+ ["Sales",val("sales")],
+ ["Stock",val("stock")],
+ ["Saving",val("sales")+val("stock")-val("opening")-val("purchase")],
+ ["Other Expenses",val("expense")],
+ ["Rent",val("rent")],
+ ["Salary",val("salary")],
+ ["Profit",val("sales")+val("stock")-val("opening")-val("purchase")-val("expense")-val("rent")-val("salary")],
+ ["Members",val("members")],
+ ["Profit Per Member",(val("sales")+val("stock")-val("opening")-val("purchase")-val("expense")-val("rent")-val("salary"))/Math.max(1,val("members"))]
+ ];
+
+ let csv="\uFEFF"+rows.map(r=>r.join(",")).join("\n");
+ let blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+ let link=document.createElement("a");
+ link.href=URL.createObjectURL(blob);
+ link.download="Sai_Social_Club_November_2026.csv";
+ link.click();
+ URL.revokeObjectURL(link.href);
+}
+
+ids.forEach(id=>{
+ document.getElementById(id).addEventListener("input",calculate);
+});
+calculate();
+</script>
+
+</body>
+</html>
