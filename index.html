@@ -262,6 +262,16 @@ button:hover{opacity:0.92}
 <div class="actions">
 <button type="button" onclick="calculate()">Calculate</button>
 <button type="button" class="blue" onclick="window.print()">Print / Save PDF</button>
+ <main class="a4-page">
+    <h1>Document Title</h1>
+    <p>Place your A4 report, receipt, certificate, or form content here.</p>
+
+    <div class="avoid-break">
+      <h2>Section Heading</h2>
+      <p>Content inside <code>.avoid-break</code> is kept together across page breaks when possible.</p>
+    </div>
+  </main>
+</body>
 <button type="button" class="dark" onclick="exportCSV()">Export CSV</button>
 <button type="button" class="secondary" onclick="resetCurrentPeriod()">Reset Month</button>
 </div>
