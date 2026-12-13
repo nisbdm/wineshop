@@ -15,7 +15,7 @@ body{
 }
 header{
  background:#12365a;
- color:Yellow;
+ color:white;
  padding:22px;
  text-align:center;
 }
@@ -41,9 +41,8 @@ header p{margin:4px 0}
 .filter-controls{
  display:flex;
  flex-wrap:wrap;
- gap:12px;
+ gap:14px;
  align-items:center;
- flex:1;
 }
 .field-group{
  display:flex;
@@ -51,29 +50,15 @@ header p{margin:4px 0}
  gap:6px;
  align-items:center;
 }
-.add-group{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- align-items:center;
-}
-select, input.inline-input{
+select{
  padding:10px 12px;
  border:1px solid #cbd5e1;
  border-radius:7px;
  font-size:14px;
  background:white;
  color:#1e293b;
-}
-select{
- min-width:150px;
+ min-width:155px;
  font-weight:bold;
-}
-select#customerSelect{
- min-width:210px;
-}
-input.inline-input{
- min-width:190px;
 }
 .badge{
  background:#e2e8f0;
@@ -122,10 +107,6 @@ input[type="number"]{
  border-radius:6px;
  font-size:14px;
 }
-input:disabled{
- background:#f8fafc;
- color:#334155;
-}
 button{
  padding:10px 16px;
  border:0;
@@ -146,10 +127,10 @@ button:hover{opacity:0.92}
  .container{padding:10px}
  .section,.toolbar{padding:12px;overflow-x:auto}
  th,td{padding:8px;font-size:13px}
- select,select#customerSelect,input.inline-input,.field-group,.add-group{width:100%;min-width:0}
+ select,.field-group{width:100%;min-width:0}
 }
 @media print{
- button,.toolbar .add-group{display:none}
+ button{display:none}
  body{background:white}
  .card,.section,.toolbar{box-shadow:none;border:1px solid #e2e8f0}
  .section{page-break-inside:avoid}
@@ -197,10 +178,10 @@ button:hover{opacity:0.92}
     <option value="2028">2028</option>
    </select>
   </div>
+ </div>
 
-
+ <span class="badge" id="activeScopeBadge">November 2026</span>
 </div>
- }
 
 <div class="cards">
  <div class="card">
@@ -236,384 +217,4 @@ button:hover{opacity:0.92}
 </div>
 
 <div class="section">
-<h3 id="sec2Title">2. Expenses & Profit</h3>
-<table>
-<tr><th>ವಿವರ</th><th>ಮೊತ್ತ ₹</th></tr>
-<tr><td>ಇತರೆ ಖರ್ಚು</td><td><input id="expense" type="number" step="any" value="0"></td></tr>
-<tr><td>ಬಾಡಿಗೆ</td><td><input id="rent" type="number" step="any" value="0"></td></tr>
-<tr><td>ಪಗಾರ</td><td><input id="salary" type="number" step="any" value="0"></td></tr>
-<tr><td>ನಿವ್ವಳ ಲಾಭಾಂಶ</td><td id="profit"></td></tr>
-<tr><td>ಸದಸ್ಯರ ಸಂಖ್ಯೆ</td><td><input id="members" type="number" step="any" value="4"></td></tr>
-<tr><td>ಪ್ರತಿಯೊಬ್ಬರ ಲಾಭಾಂಶ</td><td id="share"></td></tr>
-</table>
-</div>
-
-<div class="section">
-<h3 id="sec3Title">3. Cash Collection</h3>
-<table>
-<tr><th>ವಿವರ</th><th>ಮೊತ್ತ ₹</th></tr>
-<tr><td>Cash</td><td><input id="cash" type="number" step="any" value="0"></td></tr>
-<tr><td>PhonePe</td><td><input id="phonepe" type="number" step="any" value="0"></td></tr>
-<tr><td>ಖರ್ಚು</td><td><input id="cashExpense" type="number" step="any" value="0"></td></tr>
-<tr><td>ಬಾಕಿ</td><td><input id="due" type="number" step="any" value="0"></td></tr>
-<tr><td>ಕೈ ಶಿಲ್ಕು</td><td><input id="hand" type="number" step="any" value="0"></td></tr>
-<tr><td>ಒಟ್ಟು</td><td id="cashTotal"></td></tr>
-<tr><td>ಮಾರಾಟದೊಂದಿಗೆ ವ್ಯತ್ಯಾಸ</td><td id="difference"></td></tr>
-</table>
-<p class="note" id="warning"></p>
-</div>
-
-<div class="section">
-<h3 id="sec4Title">4. Bank Balance</h3>
-<table>
-<tr><th>ವಿವರ</th><th>ಮೊತ್ತ ₹</th></tr>
-<tr><td>ಮಾಲಕರು ಕೊಟ್ಟಿದ್ದು</td><td><input id="owner" type="number" step="any" value="0"></td></tr>
-<tr><td>PhonePe</td><td><input id="bankPhone" type="number" step="any" value="0"></td></tr>
-<tr><td>Others</td><td><input id="ravi" type="number" step="any" value="0"></td></tr>
-<tr><td>Opening Balance</td><td><input id="bankOpening" type="number" step="any" value="0"></td></tr>
-<tr><td>Total Deposit</td><td id="deposit"></td></tr>
-<tr><td>Purchase</td><td><input id="bankPurchase" type="number" step="any" value="0"></td></tr>
-<tr><td>Bank Charges</td><td><input id="charges" type="number" step="any" value="0"></td></tr>
-<tr><td>Bank Balance</td><td id="balance"></td></tr>
-</table>
-</div>
-
-<div class="actions">
-<button type="button" onclick="calculate()">Calculate</button>
-<button type="button" class="blue" onclick="window.print()">Print / Save PDF</button>
-<button type="button" class="dark" onclick="exportCSV()">Export CSV</button>
-<button type="button" class="secondary" onclick="resetCurrentCustomer()">Reset Entry</button>
-</div>
-
-</div>
-
-<script>
-const STORAGE_KEY = "sai_social_club_ledger_v2";
-const LEGACY_NOV_2026_KEY = "sai_social_club_nov_2026_v1";
-
-const MONTH_NAMES = {
- "01": "January",
- "02": "February",
- "03": "March",
- "04": "April",
- "05": "May",
- "06": "June",
- "07": "July",
- "08": "August",
- "09": "September",
- "10": "October",
- "11": "November",
- "12": "December"
-};
-
-const ids = [
- "opening","purchase","sales","stock","expense",
- "rent","salary","members","cash","phonepe",
- "cashExpense","due","hand","owner","bankPhone",
- "ravi","bankOpening","bankPurchase","charges"
-];
-
-function defaultRecord() {
- const rec = {};
- ids.forEach(id => rec[id] = id === "members" ? 4 : 0);
- return rec;
-}
-
-function periodKey(year, month) {
- return `${year}-${month}`;
-}
-
-function loadState() {
- try {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (raw) {
-   const parsed = JSON.parse(raw);
-   if (parsed && parsed.periods) {
-    return parsed;
-   }
-  }
- } catch (e) {}
-
- const initialPeriods = {
-  "2026-11": {
-   selected: "General Customer",
-   customers: {
-    "General Customer": defaultRecord()
-   }
-  }
- };
-
- try {
-  const legacyRaw = localStorage.getItem(LEGACY_NOV_2026_KEY);
-  if (legacyRaw) {
-   const legacy = JSON.parse(legacyRaw);
-   if (legacy && legacy.customers && Object.keys(legacy.customers).length > 0) {
-    initialPeriods["2026-11"] = {
-     selected: legacy.selected || "General Customer",
-     customers: legacy.customers
-    };
-   }
-  }
- } catch (e) {}
-
- return {
-  year: "2026",
-  month: "11",
-  periods: initialPeriods
- };
-}
-
-let state = loadState();
-
-function getCurrentPeriod() {
- const key = periodKey(state.year, state.month);
- if (!state.periods[key]) {
-  state.periods[key] = {
-   selected: "General Customer",
-   customers: {
-    "General Customer": defaultRecord()
-   }
-  };
- }
- return state.periods[key];
-}
-
-function saveState() {
- try {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
- } catch (e) {}
-}
-
-function periodLabel() {
- return `${MONTH_NAMES[state.month] || state.month} ${state.year}`;
-}
-
-function updatePeriodHeadings() {
- const label = periodLabel();
- document.getElementById("reportTitle").textContent = `Transaction Report — ${label}`;
- document.getElementById("sec1Title").textContent = `1. Transaction Details (${label})`;
- document.getElementById("sec2Title").textContent = `2. Expenses & Profit (${label})`;
- document.getElementById("sec3Title").textContent = `3. Cash Collection (${label})`;
- document.getElementById("sec4Title").textContent = `4. Bank Balance (${label})`;
-}
-
-function renderCustomerDropdown() {
- const period = getCurrentPeriod();
- const sel = document.getElementById("customerSelect");
- const names = Object.keys(period.customers);
- sel.innerHTML = "";
-
- names.forEach(name => {
-  const opt = document.createElement("option");
-  opt.value = name;
-  opt.textContent = name;
-  if (name === period.selected) opt.selected = true;
-  sel.appendChild(opt);
- });
-
- const allOpt = document.createElement("option");
- allOpt.value = "__ALL__";
- allOpt.textContent = "ಎಲ್ಲಾ ಗ್ರಾಹಕರು (All Customers Total)";
- if (period.selected === "__ALL__") allOpt.selected = true;
- sel.appendChild(allOpt);
-}
-
-function getAggregatedTotals() {
- const period = getCurrentPeriod();
- const totals = {};
- ids.forEach(id => totals[id] = 0);
- Object.keys(period.customers).forEach(name => {
-  const rec = period.customers[name] || defaultRecord();
-  ids.forEach(id => {
-   if (id === "members") {
-    totals[id] = Math.max(totals[id], Number(rec[id]) || 0);
-   } else {
-    totals[id] += Number(rec[id]) || 0;
-   }
-  });
- });
- return totals;
-}
-
-function populateInputs() {
- const period = getCurrentPeriod();
- const isAll = period.selected === "__ALL__";
- const data = isAll
-  ? getAggregatedTotals()
-  : (period.customers[period.selected] || defaultRecord());
-
- ids.forEach(id => {
-  const el = document.getElementById(id);
-  el.value = data[id] ?? 0;
-  el.disabled = isAll;
- });
-
- const label = periodLabel();
- document.getElementById("activeScopeBadge").textContent = isAll
-  ? `${label} • All Customers (Read-Only Sum)`
-  : `${label} • ${period.selected}`;
-}
-
-function onPeriodChange() {
- state.month = document.getElementById("monthSelect").value;
- state.year = document.getElementById("yearSelect").value;
- getCurrentPeriod();
- saveState();
- updatePeriodHeadings();
- renderCustomerDropdown();
- populateInputs();
- calculate();
-}
-
-function addCustomer() {
- const input = document.getElementById("newCustomerName");
- const name = input.value.trim();
- if (!name) return;
-
- const period = getCurrentPeriod();
- if (!period.customers[name]) {
-  period.customers[name] = defaultRecord();
- }
- period.selected = name;
- input.value = "";
- saveState();
- renderCustomerDropdown();
- populateInputs();
- calculate();
-}
-
-function onCustomerChange() {
- const period = getCurrentPeriod();
- period.selected = document.getElementById("customerSelect").value;
- saveState();
- populateInputs();
- calculate();
-}
-
-function resetCurrentCustomer() {
- const period = getCurrentPeriod();
- if (period.selected === "__ALL__") return;
- period.customers[period.selected] = defaultRecord();
- saveState();
- populateInputs();
- calculate();
-}
-
-function val(id) {
- return Number(document.getElementById(id).value) || 0;
-}
-
-function money(n) {
- return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function show(id, n) {
- document.getElementById(id).textContent = money(n);
-}
-
-function calculate() {
- const period = getCurrentPeriod();
- if (period.selected !== "__ALL__") {
-  const rec = period.customers[period.selected] || defaultRecord();
-  ids.forEach(id => {
-   rec[id] = val(id);
-  });
-  period.customers[period.selected] = rec;
-  saveState();
- }
-
- let capital = val("opening") + val("purchase");
- let total = val("sales") + val("stock");
- let saving = total - capital;
-
- let profit = saving - val("expense") - val("rent") - val("salary");
- let share = val("members") > 0 ? profit / val("members") : 0;
-
- let cashTotal = val("cash") + val("phonepe") +
-  val("cashExpense") + val("due") + val("hand");
-
- let difference = cashTotal - val("sales");
-
- let deposit = val("owner") + val("bankPhone") +
-  val("ravi") + val("bankOpening");
-
- let balance = deposit - val("bankPurchase") - val("charges");
-
- show("capital", capital);
- show("totalStock", total);
- show("saving", saving);
- show("profit", profit);
- show("share", share);
- show("cashTotal", cashTotal);
- show("difference", difference);
- show("deposit", deposit);
- show("balance", balance);
-
- show("openingView", val("opening"));
- show("salesView", val("sales"));
- show("savingView", saving);
- show("profitView", profit);
-
- document.getElementById("warning").textContent =
-  difference === 0
-   ? "ಲೆಕ್ಕ ಸರಿಹೊಂದಿದೆ"
-   : "ಎಚ್ಚರಿಕೆ: ಮಾರಾಟದ ಲೆಕ್ಕದಲ್ಲಿ " + money(difference) + " ವ್ಯತ್ಯಾಸವಿದೆ.";
-}
-
-function exportCSV() {
- calculate();
-
- const period = getCurrentPeriod();
- const label = periodLabel();
- const scopeLabel = period.selected === "__ALL__" ? "All Customers" : period.selected;
- const capital = val("opening") + val("purchase");
- const total = val("sales") + val("stock");
- const saving = total - capital;
- const profit = saving - val("expense") - val("rent") - val("salary");
- const share = val("members") > 0 ? profit / val("members") : 0;
-
- const rows = [
-  [`Sai Social Club - ${label}`],
-  ["Month / Year", label],
-  ["Customer", scopeLabel],
-  ["ವಿವರ", "ಮೊತ್ತ"],
-  ["Opening Balance", val("opening")],
-  ["Purchase", val("purchase")],
-  ["Sales", val("sales")],
-  ["Stock", val("stock")],
-  ["Saving", saving],
-  ["Other Expenses", val("expense")],
-  ["Rent", val("rent")],
-  ["Salary", val("salary")],
-  ["Profit", profit],
-  ["Members", val("members")],
-  ["Profit Per Member", share]
- ];
-
- const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
- const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
- const link = document.createElement("a");
- const safePeriod = `${state.year}_${state.month}`;
- const safeCust = scopeLabel.toLowerCase().replace(/[^a-z0-9]+/g, "_");
- link.href = URL.createObjectURL(blob);
-
- document.body.appendChild(link);
- link.click();
- document.body.removeChild(link);
- URL.revokeObjectURL(link.href);
-}
-
-ids.forEach(id => {
- document.getElementById(id).addEventListener("input", calculate);
-});
-
-document.getElementById("monthSelect").value = state.month;
-document.getElementById("yearSelect").value = state.year;
-updatePeriodHeadings();
-renderCustomerDropdown();
-populateInputs();
-calculate();
-</script>
-
-</body>
-</html>
+<h3 id="sec2Title">2. Expenses & Profit
