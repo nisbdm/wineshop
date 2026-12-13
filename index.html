@@ -1,4 +1,68 @@
 
+<!-- ADMIN LOGIN -->
+<div id="loginPage" class="login-page">
+
+    <div class="login-box">
+
+        <div class="login-logo">SSC</div>
+
+        <h2>SAI SOCIAL CLUB</h2>
+        <p>Admin Login Portal</p>
+
+        <form id="loginForm">
+
+            <label>Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter Username"
+                required
+            >
+
+            <label>Password</label>
+
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter Password"
+                    required
+                >
+
+                <button type="button"
+                    id="togglePassword">
+                    Show
+                </button>
+            </div>
+
+            <p id="loginError"></p>
+
+            <button type="submit" class="login-btn">
+                LOGIN
+            </button>
+
+        </form>
+
+        <p class="login-footer">
+            Sai Social Club © 2026
+        </p>
+
+    </div>
+
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" hidden>
+
+    <!-- ನಿಮ್ಮ ಈಗಿನ Website Header -->
+    <!-- ನಿಮ್ಮ ಈಗಿನ Accounts Dashboard -->
+    <!-- Transaction Details -->
+    <!-- Expenses & Profit -->
+    <!-- Cash Collection -->
+    <!-- Bank Balance -->
+
+</div>
+
 <!DOCTYPE html>
 <html lang="kn">
 <head>
@@ -95,7 +159,7 @@ button{
 <header>
 <h2>ಸಾಯಿ ಸೋಷಿಯಲ್ ಕ್ಲಬ್</h2>
 <p>ಹಾಲಿಗೇರಿ, ತಾ: ಬಾದಾಮಿ, ಜಿ: ಬಾಗಲಕೋಟೆ</p>
-<h3 style="color:white">Transaction Report - November 2026</h3>
+<h3 style="color:white">Transaction Report </h3>
 </header>
 
 <div class="container">
@@ -123,10 +187,10 @@ button{
 <h3>1. Transaction Details</h3>
 <table>
 <tr><th>ವಿವರ</th><th>ಮೊತ್ತ ₹</th></tr>
-<tr><td>ಆರಂಭಿಕ ಶಿಲ್ಕು</td><td><input id="opening" value="824382"></td></tr>
-<tr><td>ಖರೀದಿ</td><td><input id="purchase" value="1605000"></td></tr>
-<tr><td>ಮಾರಾಟ</td><td><input id="sales" value="2421455"></td></tr>
-<tr><td>ಸ್ಟಾಕ್</td><td><input id="stock" value="631685"></td></tr>
+<tr><td>ಆರಂಭಿಕ ಶಿಲ್ಕು</td><td><input id="opening" value="0"></td></tr>
+<tr><td>ಖರೀದಿ</td><td><input id="purchase" value="00"></td></tr>
+<tr><td>ಮಾರಾಟ</td><td><input id="sales" value="0"></td></tr>
+<tr><td>ಸ್ಟಾಕ್</td><td><input id="stock" value="0"></td></tr>
 <tr><td>ಒಟ್ಟು ಬಂಡವಾಳ</td><td id="capital"></td></tr>
 <tr><td>ಮಾರಾಟ + ಸ್ಟಾಕ್</td><td id="totalStock"></td></tr>
 <tr><td>ಉಳಿತಾಯ</td><td id="saving"></td></tr>
@@ -137,9 +201,9 @@ button{
 <h3>2. Expenses & Profit</h3>
 <table>
 <tr><th>ವಿವರ</th><th>ಮೊತ್ತ ₹</th></tr>
-<tr><td>ಇತರೆ ಖರ್ಚು</td><td><input id="expense" value="241454"></td></tr>
-<tr><td>ಬಾಡಿಗೆ</td><td><input id="rent" value="170000"></td></tr>
-<tr><td>ಪಗಾರ</td><td><input id="salary" value="30000"></td></tr>
+<tr><td>ಇತರೆ ಖರ್ಚು</td><td><input id="expense" value="0"></td></tr>
+<tr><td>ಬಾಡಿಗೆ</td><td><input id="rent" value="0"></td></tr>
+<tr><td>ಪಗಾರ</td><td><input id="salary" value="00"></td></tr>
 <tr><td>ನಿವ್ವಳ ಲಾಭಾಂಶ</td><td id="profit"></td></tr>
 <tr><td>ಸದಸ್ಯರ ಸಂಖ್ಯೆ</td><td><input id="members" value="4"></td></tr>
 <tr><td>ಪ್ರತಿಯೊಬ್ಬರ ಲಾಭಾಂಶ</td><td id="share"></td></tr>
@@ -150,10 +214,10 @@ button{
 <h3>3. Cash Collection</h3>
 <table>
 <tr><th>ವಿವರ</th><th>ಮೊತ್ತ ₹</th></tr>
-<tr><td>Cash</td><td><input id="cash" value="1479000"></td></tr>
-<tr><td>PhonePe</td><td><input id="phonepe" value="600646"></td></tr>
+<tr><td>Cash</td><td><input id="cash" value="00"></td></tr>
+<tr><td>PhonePe</td><td><input id="phonepe" value="0"></td></tr>
 <tr><td>ಖರ್ಚು</td><td><input id="cashExpense" value="241454"></td></tr>
-<tr><td>ಬಾಕಿ</td><td><input id="due" value="115000"></td></tr>
+<tr><td>ಬಾಕಿ</td><td><input id="due" value="0"></td></tr>
 <tr><td>ಕೈ ಶಿಲ್ಕು</td><td><input id="hand" value="30355"></td></tr>
 <tr><td>ಒಟ್ಟು</td><td id="cashTotal"></td></tr>
 <tr><td>ಮಾರಾಟದೊಂದಿಗೆ ವ್ಯತ್ಯಾಸ</td><td id="difference"></td></tr>
@@ -162,16 +226,16 @@ button{
 </div>
 
 <div class="section">
-<h3>4. Bank Balance - 30-11-2026</h3>
+<h3>4. Bank Balance</h3>
 <table>
 <tr><th>ವಿವರ</th><th>ಮೊತ್ತ ₹</th></tr>
-<tr><td>ಮಾಲಕರು ಕೊಟ್ಟಿದ್ದು</td><td><input id="owner" value="1285100"></td></tr>
-<tr><td>PhonePe</td><td><input id="bankPhone" value="600646"></td></tr>
-<tr><td>Ravi Sir</td><td><input id="ravi" value="320000"></td></tr>
-<tr><td>Opening Balance</td><td><input id="bankOpening" value="75059"></td></tr>
+<tr><td>ಮಾಲಕರು ಕೊಟ್ಟಿದ್ದು</td><td><input id="owner" value="0"></td></tr>
+<tr><td>PhonePe</td><td><input id="bankPhone" value="0"></td></tr>
+<tr><td>Ravi Sir</td><td><input id="ravi" value="0"></td></tr>
+<tr><td>Opening Balance</td><td><input id="bankOpening" value="0"></td></tr>
 <tr><td>Total Deposit</td><td id="deposit"></td></tr>
-<tr><td>Purchase</td><td><input id="bankPurchase" value="1605000"></td></tr>
-<tr><td>Bank Charges</td><td><input id="charges" value="206"></td></tr>
+<tr><td>Purchase</td><td><input id="bankPurchase" value="0"></td></tr>
+<tr><td>Bank Charges</td><td><input id="charges" value="0"></td></tr>
 <tr><td>Bank Balance</td><td id="balance"></td></tr>
 </table>
 </div>
@@ -179,7 +243,7 @@ button{
 <div class="actions">
 <button onclick="calculate()">Calculate</button>
 <button class="blue" onclick="window.print()">Print / Save PDF</button>
-<button class="dark" onclick="exportCSV()">Export Excel CSV</button>
+
 </div>
 
 </div>
