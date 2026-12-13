@@ -499,8 +499,10 @@ function exportCSV() {
  const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
  const link = document.createElement("a");
+ const safePeriod = `${state.year}_${state.month}`;
+ const safeCust = scopeLabel.toLowerCase().replace(/[^a-z0-9]+/g, "_");
  link.href = URL.createObjectURL(blob);
- link.download = `sai_social_club_${state.year}_${state.month}_report.csv`;
+ link.download = `sai_social_club_${safePeriod}_${safeCust || "report"}.csv`;
  document.body.appendChild(link);
  link.click();
  document.body.removeChild(link);
@@ -514,6 +516,7 @@ ids.forEach(id => {
 document.getElementById("monthSelect").value = state.month;
 document.getElementById("yearSelect").value = state.year;
 updatePeriodHeadings();
+renderCustomerDropdown();
 populateInputs();
 calculate();
 </script>
