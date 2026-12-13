@@ -376,4 +376,254 @@ function loadState() {
 let state = loadState();
 
 function getCurrentPeriod() {
- const key = periodKey(state.year,
+ const key = periodKey(state.year, state.month);
+ if (!state.periods[key]) {
+  state.periods[key] = {
+   selected: "General Customer",
+   customers: {
+    "General Customer": defaultRecord()
+   }
+  };
+ }
+ return state.periods[key];
+}
+
+function saveState() {
+ try {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+ } catch (e) {}
+}
+
+function periodLabel() {
+ return `${MONTH_NAMES[state.month] || state.month} ${state.year}`;
+}
+
+function updatePeriodHeadings() {
+ const label = periodLabel();
+ document.getElementById("reportTitle").textContent = `Transaction Report — ${label}`;
+ document.getElementById("sec1Title").textContent = `1. Transaction Details (${label})`;
+ document.getElementById("sec2Title").textContent = `2. Expenses & Profit (${label})`;
+ document.getElementById("sec3Title").textContent = `3. Cash Collection (${label})`;
+ document.getElementById("sec4Title").textContent = `4. Bank Balance (${label})`;
+}
+
+function renderCustomerDropdown() {
+ const period = getCurrentPeriod();
+ const sel = document.getElementById("customerSelect");
+ const names = Object.keys(period.customers);
+ sel.innerHTML = "";
+
+ names.forEach(name => {
+  const opt = document.createElement("option");
+  opt.value = name;
+  opt.textContent = name;
+  if (name === period.selected) opt.selected = true;
+  sel.appendChild(opt);
+ });
+
+ const allOpt = document.createElement("option");
+ allOpt.value = "__ALL__";
+ allOpt.textContent = "ಎಲ್ಲಾ ಗ್ರಾಹಕರು (All Customers Total)";
+ if (period.selected === "__ALL__") allOpt.selected = true;
+ sel.appendChild(allOpt);
+}
+
+function getAggregatedTotals() {
+ const period = getCurrentPeriod();
+ const totals = {};
+ ids.forEach(id => totals[id] = 0);
+ Object.keys(period.customers).forEach(name => {
+  const rec = period.customers[name] || defaultRecord();
+  ids.forEach(id => {
+   if (id === "members") {
+    totals[id] = Math.max(totals[id], Number(rec[id]) || 0);
+   } else {
+    totals[id] += Number(rec[id]) || 0;
+   }
+  });
+ });
+ return totals;
+}
+
+function populateInputs() {
+ const period = getCurrentPeriod();
+ const isAll = period.selected === "__ALL__";
+ const data = isAll
+  ? getAggregatedTotals()
+  : (period.customers[period.selected] || defaultRecord());
+
+ ids.forEach(id => {
+  const el = document.getElementById(id);
+  el.value = data[id] ?? 0;
+  el.disabled = isAll;
+ });
+
+ const label = periodLabel();
+ document.getElementById("activeScopeBadge").textContent = isAll
+  ? `${label} • All Customers (Read-Only Sum)`
+  : `${label} • ${period.selected}`;
+}
+
+function onPeriodChange() {
+ state.month = document.getElementById("monthSelect").value;
+ state.year = document.getElementById("yearSelect").value;
+ getCurrentPeriod();
+ saveState();
+ updatePeriodHeadings();
+ renderCustomerDropdown();
+ populateInputs();
+ calculate();
+}
+
+function addCustomer() {
+ const input = document.getElementById("newCustomerName");
+ const name = input.value.trim();
+ if (!name) return;
+
+ const period = getCurrentPeriod();
+ if (!period.customers[name]) {
+  period.customers[name] = defaultRecord();
+ }
+ period.selected = name;
+ input.value = "";
+ saveState();
+ renderCustomerDropdown();
+ populateInputs();
+ calculate();
+}
+
+function onCustomerChange() {
+ const period = getCurrentPeriod();
+ period.selected = document.getElementById("customerSelect").value;
+ saveState();
+ populateInputs();
+ calculate();
+}
+
+function resetCurrentCustomer() {
+ const period = getCurrentPeriod();
+ if (period.selected === "__ALL__") return;
+ period.customers[period.selected] = defaultRecord();
+ saveState();
+ populateInputs();
+ calculate();
+}
+
+function val(id) {
+ return Number(document.getElementById(id).value) || 0;
+}
+
+function money(n) {
+ return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function show(id, n) {
+ document.getElementById(id).textContent = money(n);
+}
+
+function calculate() {
+ const period = getCurrentPeriod();
+ if (period.selected !== "__ALL__") {
+  const rec = period.customers[period.selected] || defaultRecord();
+  ids.forEach(id => {
+   rec[id] = val(id);
+  });
+  period.customers[period.selected] = rec;
+  saveState();
+ }
+
+ let capital = val("opening") + val("purchase");
+ let total = val("sales") + val("stock");
+ let saving = total - capital;
+
+ let profit = saving - val("expense") - val("rent") - val("salary");
+ let share = val("members") > 0 ? profit / val("members") : 0;
+
+ let cashTotal = val("cash") + val("phonepe") +
+  val("cashExpense") + val("due") + val("hand");
+
+ let difference = cashTotal - val("sales");
+
+ let deposit = val("owner") + val("bankPhone") +
+  val("ravi") + val("bankOpening");
+
+ let balance = deposit - val("bankPurchase") - val("charges");
+
+ show("capital", capital);
+ show("totalStock", total);
+ show("saving", saving);
+ show("profit", profit);
+ show("share", share);
+ show("cashTotal", cashTotal);
+ show("difference", difference);
+ show("deposit", deposit);
+ show("balance", balance);
+
+ show("openingView", val("opening"));
+ show("salesView", val("sales"));
+ show("savingView", saving);
+ show("profitView", profit);
+
+ document.getElementById("warning").textContent =
+  difference === 0
+   ? "ಲೆಕ್ಕ ಸರಿಹೊಂದಿದೆ"
+   : "ಎಚ್ಚರಿಕೆ: ಮಾರಾಟದ ಲೆಕ್ಕದಲ್ಲಿ " + money(difference) + " ವ್ಯತ್ಯಾಸವಿದೆ.";
+}
+
+function exportCSV() {
+ calculate();
+
+ const period = getCurrentPeriod();
+ const label = periodLabel();
+ const scopeLabel = period.selected === "__ALL__" ? "All Customers" : period.selected;
+ const capital = val("opening") + val("purchase");
+ const total = val("sales") + val("stock");
+ const saving = total - capital;
+ const profit = saving - val("expense") - val("rent") - val("salary");
+ const share = val("members") > 0 ? profit / val("members") : 0;
+
+ const rows = [
+  [`Sai Social Club - ${label}`],
+  ["Month / Year", label],
+  ["Customer", scopeLabel],
+  ["ವಿವರ", "ಮೊತ್ತ"],
+  ["Opening Balance", val("opening")],
+  ["Purchase", val("purchase")],
+  ["Sales", val("sales")],
+  ["Stock", val("stock")],
+  ["Saving", saving],
+  ["Other Expenses", val("expense")],
+  ["Rent", val("rent")],
+  ["Salary", val("salary")],
+  ["Profit", profit],
+  ["Members", val("members")],
+  ["Profit Per Member", share]
+ ];
+
+ const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+ const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+ const link = document.createElement("a");
+ const safePeriod = `${state.year}_${state.month}`;
+ const safeCust = scopeLabel.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+ link.href = URL.createObjectURL(blob);
+ link.download = `sai_social_club_${safePeriod}_${safeCust || "report"}.csv`;
+ document.body.appendChild(link);
+ link.click();
+ document.body.removeChild(link);
+ URL.revokeObjectURL(link.href);
+}
+
+ids.forEach(id => {
+ document.getElementById(id).addEventListener("input", calculate);
+});
+
+document.getElementById("monthSelect").value = state.month;
+document.getElementById("yearSelect").value = state.year;
+updatePeriodHeadings();
+renderCustomerDropdown();
+populateInputs();
+calculate();
+</script>
+
+</body>
+</html>
